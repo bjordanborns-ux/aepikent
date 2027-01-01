@@ -487,15 +487,33 @@ dialog input { width: 100%; margin-bottom: 8px; padding: 12px; border: 1px solid
 .form-error { min-height: 24px; margin-bottom: 8px; color: #a52323; font-size: .82rem; }
 
 @media (max-width: 920px) {
+  /* Keep scrolling content behind an opaque, top-aligned mobile header.
+     Disabling the blur also avoids Safari's sticky-header paint artifacts. */
+  html { scroll-padding-top: calc(86px + env(safe-area-inset-top, 0px)); }
+  .site-header {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: calc(76px + env(safe-area-inset-top, 0px));
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: var(--page-background);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
   .site-nav {
   position: absolute;
-  top: 76px;
+  top: 100%;
   right: 0;
   left: 0;
   display: none;
   align-items: stretch;
   gap: 10px;
-  max-height: calc(100vh - 76px);
+  max-height: calc(100vh - 76px - env(safe-area-inset-top, 0px));
+  max-height: calc(100dvh - 76px - env(safe-area-inset-top, 0px));
+  overscroll-behavior-y: contain;
   padding: 16px 20px 20px;
   overflow-y: auto;
   border-bottom: 1px solid var(--line);
@@ -966,5 +984,6 @@ main {
   .brand { gap: 8px; }
   .brand strong { font-size: .92rem; }
   .header-actions { gap: 8px; }
+  .hero h1 { font-size: clamp(2.35rem, 12vw, 2.75rem); }
   .impact-stat-grid { grid-template-columns: 1fr; }
 }
